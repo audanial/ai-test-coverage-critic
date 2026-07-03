@@ -1,10 +1,12 @@
 // ============================================================================
-// EDIT ME: This file is the single place where the Claude analysis prompt
+// EDIT ME: This file is the single place where the Gemini analysis prompt
 // lives. The API route imports these constants and never hardcodes prompt
 // text itself, so you can iterate on wording here without touching logic.
 // ============================================================================
 
-export const ANALYSIS_MODEL = "claude-sonnet-5";
+// gemini-1.5-flash and the 2.x series are shut down/deprecated (as of 2026-07);
+// gemini-3.5-flash is the current stable fast model on the free tier.
+export const ANALYSIS_MODEL = "gemini-3.5-flash";
 
 export const MAX_OUTPUT_TOKENS = 16000;
 
@@ -57,9 +59,10 @@ export const USER_PROMPT_TEMPLATE = `<requirement>
 Analyze the existing test cases against the requirement and report all coverage gaps.`;
 
 /**
- * JSON schema passed to the API via output_config.format, so Claude's
- * response is guaranteed to be valid JSON matching GapAnalysisResult
- * (lib/types.ts) — no string parsing or "please respond in JSON" prompting.
+ * Standard JSON schema passed to Gemini via config.responseJsonSchema
+ * (with responseMimeType "application/json"), so the response is guaranteed
+ * to be valid JSON matching GapAnalysisResult (lib/types.ts) — no string
+ * parsing or "please respond in JSON" prompting.
  */
 export const GAP_ANALYSIS_SCHEMA = {
   type: "object",
